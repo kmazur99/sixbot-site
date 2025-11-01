@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Polityka prywatności — SixBot</title>
+  <style>
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:32px;color:#111}
+    header{border-bottom:4px solid #0a6fb5;padding-bottom:12px;margin-bottom:20px;}
+    h1{margin:0;color:#0a6fb5}
+    section{margin-bottom:16px}
+    table{border-collapse:collapse;width:100%;margin-top:8px}
+    td,th{padding:8px;border:1px solid #eee}
+    footer{font-size:0.9rem;color:#555;margin-top:24px;border-top:1px solid #eee;padding-top:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Polityka prywatności — SixBot</h1>
+    <p>Ostatnia aktualizacja: <strong>01.11.2025</strong></p>
+  </header>
+
+  <section>
+    <h2>1. Administrator danych</h2>
+    <p>Administratorem danych jest: <strong>Kacper Mazur</strong>. Kontakt: <a href="mailto:kacper5103@gmail.com">kacper5103@gmail.com</a>.</p>
+  </section>
+
+  <section>
+    <h2>2. Jakie dane są zbierane</h2>
+    <p>Na podstawie przeanalizowanego kodu, Bot może przetwarzać następujące dane:</p>
+    <table>
+      <thead>
+        <tr><th>Dane</th><th>Źródło / jak są używane</th><th>Przechowywanie</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Discord ID użytkownika (user.id)</td>
+          <td>Używane do identyfikacji przy zgłaszaniu nieobecności (komenda /absencja) i innych funkcjach administracyjnych.</td>
+          <td>W pamięci aplikacji (zmienna `absencje`). Nie ma mechanizmu trwałego zapisu na dysku w dostarczonym kodzie.</td>
+        </tr>
+        <tr>
+          <td>Wyświetlana nazwa użytkownika (display_name)</td>
+          <td>Wyświetlana w liście zapisów/absencji oraz interakcjach (zapisy w `zapisy`).</td>
+          <td>Przechowywane w pamięci podczas działania bota; znikają po restarcie, chyba że dodasz trwałe DB.</td>
+        </tr>
+        <tr>
+          <td>Zawartość wiadomości (message content)</td>
+          <td>Bot wymaga uprawnień `message_content` (intents) — w kodzie nie ma trwałego logowania treści, lecz Bot może odczytywać treści do obsługi komend.</td>
+          <td>Nie jest domyślnie zapisywana ani przekazywana do osób trzecich w dostarczonym kodzie.</td>
+        </tr>
+        <tr>
+          <td>Dane statystyczne (np. licznik minta)</td>
+          <td>Licznik `minta_total` jest przechowywany w pamięci i służy do prostego liczenia zgłoszeń.</td>
+          <td>W pamięci procesu.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. Cel przetwarzania</h2>
+    <ul>
+      <li>Umożliwienie działania funkcji bota (ankiety, zapisy, absencje).</li>
+      <li>Administracja i powiadamianie użytkowników na serwerze (np. mention roli przy wysyłaniu ankiety).</li>
+      <li>Podstawowa diagnostyka i zapobieganie nadużyciom (logi błędów lokalnie/na serwerze hostingu).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Podstawa prawna</h2>
+    <p>Podstawą przetwarzania jest prawnie uzasadniony interes właściciela Bota (zapewnienie funkcji serwerowych) oraz zgoda użytkownika wynikająca z korzystania z serwera Discord. Dane oparte na identyfikatorach Discord są niezbędne do realizacji funkcji Bota.</p>
+  </section>
+
+  <section>
+    <h2>5. Przechowywanie i udostępnianie danych</h2>
+    <p>Dane są przechowywane w pamięci procesu bota (zmienne) i nie są zapisywane w bazie danych ani przekazywane zewnętrznym marketingowym podmiotom przez dostarczony kod. Niemniej jednak:</p>
+    <ul>
+      <li>Bot może być uruchomiony na zewnętrznym hostingu (np. Heroku, Vercel lub dowolny VPS). Operator hostingu może posiadać dostęp do logów serwera.</li>
+      <li>W przypadku integracji lub rozbudowy (np. dodanie bazy danych) użytkownicy zostaną o tym poinformowani i polityka prywatności zaktualizowana.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Usuwanie danych / żądania użytkowników</h2>
+    <p>Jeśli chcesz, aby Twoje dane zostały usunięte:</p>
+    <ol>
+      <li>Użyj komendy bota jeżeli dostępna (np. `/absencja` bez parametrów usuwa zgłoszoną nieobecność dla użytkownika).</li>
+      <li>Skontaktuj się z administratorem bota: <a href="mailto:kacper5103@gmail.com">kacper5103@gmail.com</a> i podaj swój Discord ID (np. 123456789012345678) oraz żądanie usunięcia — właściciel usunie dane ręcznie.</li>
+    </ol>
+    <p>Po restarcie bota dane przechowywane wyłącznie w pamięci (takie jak `zapisy`, `absencje`, `minta_total`) zostaną usunięte automatycznie.</p>
+  </section>
+
+  <section>
+    <h2>7. Bezpieczeństwo</h2>
+    <p>Właściciel stosuje podstawowe środki bezpieczeństwa. Token bota i inne dane wrażliwe powinny być przechowywane w bezpiecznym pliku `.env` i nigdy nie publikowane. Jeśli token zostanie ujawniony — należy go niezwłocznie zregenerować w Discord Developer Portal.</p>
+  </section>
+
+  <section>
+    <h2>8. Zmiany w polityce</h2>
+    <p>Polityka prywatności może być aktualizowana. Aktualna data znajduje się na początku dokumentu. Wprowadzając istotne zmiany właściciel poinformuje społeczność serwera.</p>
+  </section>
+
+  <footer>
+    <p>Kontakt: <a href="mailto:kacper5103@gmail.com">kacper5103@gmail.com</a></p>
+  </footer>
+</body>
+</html>
